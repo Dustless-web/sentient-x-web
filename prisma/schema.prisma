@@ -7,6 +7,7 @@ generator client {
   provider = "prisma-client-js"
   // Tip: Prisma 7 works best in serverless with a custom output
   output   = "../generated/prisma"
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
 }
 
 // ... Your models (Vault, etc.) follow below ...
