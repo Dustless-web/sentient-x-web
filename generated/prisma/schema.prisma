@@ -1,0 +1,32 @@
+// 1. Only one datasource block, and NO 'url' property here.
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+  // Tip: Prisma 7 works best in serverless with a custom output
+  output   = "../generated/prisma"
+}
+
+// ... Your models (Vault, etc.) follow below ...
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
+  // This matches your existing columns so no data is lost
+}
+
+model ScanResult {
+  id         String   @id @default(cuid())
+  text       String
+  score      Float
+  label      String
+  confidence Float
+  keywords   String
+  bank       String   @default("Main Vault")
+  userId     String
+  createdAt  DateTime @default(now())
+}
